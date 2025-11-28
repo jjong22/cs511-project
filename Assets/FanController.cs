@@ -7,7 +7,7 @@ public class FanController : MonoBehaviour
 {
     public MonoBehaviour speedProvider;   // Inspector에서 ISpeedProvider 구현체를 drag
     
-    private string url = "http://localhost:8123/api/services/fan/set_percentage";
+    private string url = "http://192.168.50.72:8123/api/services/fan/set_percentage";
 
     // Your long-lived access token
     private string token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiIwNDU4ZDFiZmFmM2Q0NDMzOWEyYTMwODhlMzgyZjRkOSIsImlhdCI6MTc2NDI4OTQwNCwiZXhwIjoyMDc5NjQ5NDA0fQ.R0N4u6-sq8_2Hk9M5BI85gD4A5NDlfHnBdXHOF8NsHY";
