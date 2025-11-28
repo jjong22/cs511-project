@@ -2,10 +2,10 @@ using UnityEngine;
 using UnityEngine.Networking;
 using System.Text;
 using System.Collections;
-using Ezereal;
+
 public class FanController : MonoBehaviour
 {
-    public EzerealCarController carController;   // Inspector에서 drag
+    public MonoBehaviour speedProvider;   // Inspector에서 ISpeedProvider 구현체를 drag
     
     private string url = "http://localhost:8123/api/services/fan/set_percentage";
 
@@ -62,17 +62,20 @@ public class FanController : MonoBehaviour
     {
         timer += Time.deltaTime;
 
-        if (timer >= 1f)     // ⭐ 5초마다 실행!
+        if (timer >= 1f)
         {
             timer = 0f;
 
-            int pct = Mathf.RoundToInt(carController.currentSpeed);
+            float speed = 0f;
+            if (speedProvider != null && speedProvider is ISpeedProvider provider)
+            {
+                speed = provider.GetSpeed();
+            }
 
-            // 혹시 0~100 사이로 제한하고 싶으면:ㅇ
+            int pct = Mathf.RoundToInt(speed);
             pct = Mathf.Clamp(pct, 0, 100);
 
             SetFanPercentage(pct);
         }
-
     }
 }
